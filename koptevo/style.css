@@ -32,6 +32,10 @@ button { font: inherit; color: inherit; }
 img { display: block; max-width: 100%; }
 :focus-visible { outline: 3px solid #0780d0; outline-offset: 5px; }
 [hidden] { display: none !important; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
 
 .shell { width: min(1280px, calc(100% - 80px)); margin-inline: auto; }
 .skip-link {
@@ -110,6 +114,16 @@ a.contact-row:hover { text-decoration: underline; text-underline-offset: 4px; }
   margin-bottom: 29px;
 }
 .section-heading p { max-width: 340px; color: var(--muted); }
+.section.advantages { padding-top: 54px; padding-bottom: 0; }
+.advantages-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.5fr); gap: 12px;
+}
+.advantage-card { padding: clamp(16px, 2.5vw, 32px); border-radius: var(--radius); background: var(--pale); }
+.advantage-figure { color: var(--blue); font-size: clamp(2.5rem, 5vw, 4.25rem); font-weight: 650; line-height: 1; letter-spacing: -.06em; margin-bottom: 9px; }
+.advantage-card > p:not(.advantage-figure) { margin-top: 8px; color: var(--muted); }
+.advantage-card h3 { line-height: 1.18; }
+.advantage-workshop { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+.advantage-workshop .text-link { margin-top: 12px; }
 #services { padding-top: 54px; }
 .service-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .service-card { min-width: 0; padding: clamp(16px, 1.9vw, 24px); border: 1px solid var(--line); border-radius: 14px; }
@@ -120,6 +134,13 @@ a.contact-row:hover { text-decoration: underline; text-underline-offset: 4px; }
 }
 .service-card h3 { margin-top: 12px; font-size: clamp(1.08rem, 1.48vw, 1.3rem); letter-spacing: -.035em; line-height: 1.2; }
 .service-card p { margin-top: 7px; color: var(--muted); font-size: .9375rem; line-height: 1.5; }
+.section.service-guide { padding-top: 0; }
+.service-guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 10px 12px; }
+.service-guide-card { border: 1px solid var(--line); border-radius: 14px; }
+.service-guide-card summary { display: flex; align-items: center; gap: 12px; padding: 13px 19px; min-height: 56px; font-weight: 600; }
+.service-guide-card ul { margin: 0; padding: 0 20px 17px 38px; color: var(--muted); }
+.service-guide-card li + li { margin-top: 5px; }
+.service-guide-card li::marker { color: var(--blue); }
 
 .price-band { background: var(--pale); }
 .price-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; gap: 40px; }
@@ -168,11 +189,31 @@ details[open] > summary::after { content: "−"; }
 .table-scroll td:not(:first-child) { white-space: nowrap; }
 .price-tab-panel td:last-child { white-space: normal; width: 28%; }
 
+.section.repair-process { padding-bottom: 0; }
+.repair-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; list-style: none; margin: 0; padding: 0; }
+.repair-steps li { padding: clamp(16px, 1.9vw, 24px); border: 1px solid var(--line); border-radius: 14px; }
+.repair-step-count {
+  display: grid; place-items: center; inline-size: 35px; block-size: 35px; margin-bottom: 12px;
+  border-radius: 50%; color: var(--blue); background: var(--pale); font-size: .9375rem; font-weight: 650;
+}
+.repair-steps h3 { font-size: clamp(1.1rem, 1.45vw, 1.3rem); line-height: 1.2; overflow-wrap: anywhere; }
+.repair-steps p { margin-top: 7px; color: var(--muted); font-size: .9375rem; line-height: 1.5; }
 .work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .work-photo { display: block; overflow: hidden; aspect-ratio: 4 / 3; border-radius: var(--radius); }
 .work-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .25s; }
 .work-photo:hover img { transform: scale(1.035); }
 .work-grid figcaption { margin-top: 10px; font-size: .9375rem; font-weight: 550; }
+
+#fleet { padding-top: 0; }
+.fleet-card {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 24px 44px;
+  padding: clamp(24px, 4vw, 52px); background: var(--pale); border-radius: var(--radius);
+}
+.fleet-card p { max-width: 460px; margin-top: 10px; color: var(--muted); }
+.fleet-card .button { margin-top: 18px; }
+.fleet-list { list-style: none; margin: 0; padding: 0; }
+.fleet-list li { padding-block: 9px; }
+.fleet-list li + li { border-top: 1px solid var(--line); }
 
 .route-section { border-top: 1px solid var(--line); }
 .route-grid { display: grid; grid-template-columns: 1fr 1.35fr; gap: 18px; }
@@ -225,7 +266,7 @@ details[open] > summary::after { content: "−"; }
   .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
   .mobile-menu { display: grid; padding-block: 0 12px; }
   .mobile-menu a { display: block; padding: 9px 4px; border-top: 1px solid var(--line); }
-  .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .service-grid, .repair-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .section { padding-block: 55px; }
   .booking { flex-wrap: wrap; }
   .booking .actions { flex-shrink: 1; }
@@ -245,11 +286,17 @@ details[open] > summary::after { content: "−"; }
   .hero-copy, .hero-contact { padding: 21px; }
   .hero .button { padding-inline: 10px; font-size: .875rem; }
   .hero .actions { gap: 7px; }
+  .section.advantages { padding-top: 41px; }
+  .advantages-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .advantage-workshop { grid-column: 1 / -1; }
+  .advantage-card h3 { font-size: 1.15rem; }
+  .advantage-card > p:not(.advantage-figure) { font-size: .9375rem; line-height: 1.5; }
   #services { padding-top: 41px; }
   .section { padding-block: 44px; }
   .section-heading { display: block; margin-bottom: 20px; }
   .section-heading p { margin-top: 10px; }
-  .price-grid, .route-grid { grid-template-columns: 1fr; gap: 10px; }
+  .price-grid, .route-grid, .service-guide-grid, .fleet-card { grid-template-columns: 1fr; }
+  .route-grid { gap: 10px; }
   .service-grid { gap: 8px; }
   .service-card { padding: clamp(10px, 3vw, 16px); }
   .service-card h3 { overflow-wrap: anywhere; }
@@ -262,6 +309,9 @@ details[open] > summary::after { content: "−"; }
   .map { min-height: 275px; }
   .footer { flex-direction: column; }
   .footer nav { justify-content: start; }
+}
+@media (max-width: 360px) {
+  .advantages-grid, .repair-steps { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
