@@ -198,6 +198,7 @@ details[open] > summary::after { content: "−"; }
 }
 .repair-steps h3 { font-size: clamp(1.1rem, 1.45vw, 1.3rem); line-height: 1.2; overflow-wrap: anywhere; }
 .repair-steps p { margin-top: 7px; color: var(--muted); font-size: .9375rem; line-height: 1.5; }
+.repair-benefits { margin-top: 12px; }
 .work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .work-photo { display: block; overflow: hidden; aspect-ratio: 4 / 3; border-radius: var(--radius); }
 .work-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .25s; }
