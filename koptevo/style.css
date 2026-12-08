@@ -167,10 +167,7 @@ details[open] > summary::after { content: "−"; }
 .price-item > summary {
   display: grid; grid-template-columns: minmax(0, 1fr) auto 17px; align-items: center; gap: 13px;
   min-height: 53px; padding: 11px var(--price-inset); font-weight: 620; line-height: 1.25;
-  transition: background-color .2s;
 }
-.price-item > summary:hover { background: #f5f9fc; }
-.price-item[open] > summary { background: var(--pale); }
 .price-item > summary:focus-visible, .table-scroll:focus-visible { outline-offset: -3px; }
 .price-value { color: var(--blue); white-space: nowrap; font-size: .875rem; font-weight: 550; }
 .price-item > summary::after, .price-item[open] > summary::after {
@@ -181,7 +178,6 @@ details[open] > summary::after { content: "−"; }
 .table-scroll { overflow-x: auto; background: #fff; }
 .price-item-detailed .table-scroll { max-height: 320px; overflow: auto; }
 .price-item-detailed thead th { position: sticky; top: 0; border-top: 0; box-shadow: 0 1px var(--line); }
-.price-item-detailed .price-table-group { background: #f5f9fc; }
 .price-table-notes, .price-source { padding: 8px var(--price-inset) 11px; color: var(--muted); font-size: .8125rem; }
 .price-table-notes + .price-source { padding-top: 0; }
 .price-source .text-link, .process-card .text-link { font-size: inherit; }
@@ -189,7 +185,7 @@ details[open] > summary::after { content: "−"; }
 .table-scroll th, .table-scroll td { padding: 10px 8px; border-top: 1px solid var(--line); }
 .table-scroll :is(th, td):first-child { padding-inline-start: var(--price-inset); }
 .table-scroll :is(th, td):last-child { padding-inline-end: var(--price-inset); }
-.table-scroll th { background: var(--pale); font-weight: 650; }
+.table-scroll th { background: #fff; font-weight: 650; }
 .table-scroll td:not(:first-child) { white-space: nowrap; }
 .price-item-detailed td:last-child { white-space: normal; width: 28%; }
 
