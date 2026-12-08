@@ -234,13 +234,8 @@ details[open] > summary::after { content: "−"; }
 .route-options summary { min-height: 56px; }
 .route-options details p { padding: 0 19px 17px; color: var(--muted); }
 .route-options .button { justify-self: start; margin-top: 7px; }
-.route-card {
-  display: grid; align-content: center; justify-items: start; gap: 10px;
-  padding: clamp(24px, 4vw, 48px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--pale);
-}
-.route-card svg { width: 30px; height: 30px; fill: none; stroke: var(--icon); stroke-width: 1.55; }
-.route-card p { color: var(--muted); }
-.route-card .button { margin-top: 6px; }
+.map { min-height: 345px; position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--pale); }
+.map iframe { position: absolute; inset: 0; border: 0; width: 100%; height: 100%; }
 
 .booking {
   display: flex; align-items: center; justify-content: space-between; gap: 22px 52px;
@@ -324,6 +319,7 @@ details[open] > summary::after { content: "−"; }
   .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px 10px; }
   .work-photo { border-radius: 14px; }
   .work-grid figcaption { margin-top: 5px; font-size: .875rem; }
+  .map { min-height: 275px; }
   .footer { flex-direction: column; }
   .footer nav { justify-content: start; }
 }
