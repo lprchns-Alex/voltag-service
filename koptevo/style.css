@@ -145,6 +145,7 @@ a.contact-row:hover { text-decoration: underline; text-underline-offset: 4px; }
 .price-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; gap: 40px; }
 .price-intro p { max-width: 330px; margin: 14px 0 17px; color: var(--muted); }
 .price-tables {
+  --price-inset: clamp(12px, 1.6vw, 20px);
   display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0;
   border: 1px solid var(--line); border-radius: 15px; background: #fff;
 }
@@ -165,7 +166,7 @@ summary::after {
 details[open] > summary::after { content: "−"; }
 .price-item > summary {
   display: grid; grid-template-columns: minmax(0, 1fr) auto 17px; align-items: center; gap: 13px;
-  min-height: 53px; padding: 11px clamp(12px, 1.6vw, 20px); font-weight: 620; line-height: 1.25;
+  min-height: 53px; padding: 11px var(--price-inset); font-weight: 620; line-height: 1.25;
   transition: background-color .2s;
 }
 .price-item > summary:hover { background: #f5f9fc; }
@@ -177,15 +178,17 @@ details[open] > summary::after { content: "−"; }
   border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg);
 }
 .price-item[open] > summary::after { margin-top: 4px; transform: rotate(225deg); }
-.table-scroll { overflow-x: auto; padding: 0 18px; background: #fff; }
+.table-scroll { overflow-x: auto; background: #fff; }
 .price-item-detailed .table-scroll { max-height: 320px; overflow: auto; }
 .price-item-detailed thead th { position: sticky; top: 0; border-top: 0; box-shadow: 0 1px var(--line); }
 .price-item-detailed .price-table-group { background: #f5f9fc; }
-.price-table-notes, .price-source { padding: 8px 18px 11px; color: var(--muted); font-size: .8125rem; }
+.price-table-notes, .price-source { padding: 8px var(--price-inset) 11px; color: var(--muted); font-size: .8125rem; }
 .price-table-notes + .price-source { padding-top: 0; }
 .price-source .text-link, .process-card .text-link { font-size: inherit; }
 .table-scroll table { width: 100%; border-collapse: collapse; font-size: .875rem; text-align: left; }
 .table-scroll th, .table-scroll td { padding: 10px 8px; border-top: 1px solid var(--line); }
+.table-scroll :is(th, td):first-child { padding-inline-start: var(--price-inset); }
+.table-scroll :is(th, td):last-child { padding-inline-end: var(--price-inset); }
 .table-scroll th { background: var(--pale); font-weight: 650; }
 .table-scroll td:not(:first-child) { white-space: nowrap; }
 .price-item-detailed td:last-child { white-space: normal; width: 28%; }
@@ -316,7 +319,6 @@ details[open] > summary::after { content: "−"; }
   .service-card h3 { overflow-wrap: anywhere; }
   .repair-benefits ul { grid-template-columns: minmax(0, 1fr); }
   .price-grid { gap: 22px; }
-  .table-scroll { padding-inline: 10px; }
   .price-item:first-child table { min-width: 420px; }
   .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px 10px; }
   .work-photo { border-radius: 14px; }
