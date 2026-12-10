@@ -127,12 +127,17 @@ a.contact-row:hover { text-decoration: underline; text-underline-offset: 4px; }
 .advantage-card h3 { font-size: clamp(1.06rem, 1.8vw, 1.4rem); line-height: 1.18; }
 #services { padding-top: 54px; }
 .service-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
-.service-card { min-width: 0; display: grid; justify-items: center; align-content: center; gap: 11px; min-height: 135px; padding: 16px 9px; border: 1px solid var(--line); border-radius: 14px; text-align: center; }
-.service-card svg {
-  display: block; width: 50px; height: 40px; color: var(--icon);
-  fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round;
+.service-card { min-width: 0; display: grid; grid-template-rows: auto 1fr; justify-items: center; gap: 11px; min-height: 135px; padding: 16px 9px; border: 1px solid var(--line); border-radius: 14px; text-align: center; }
+.service-icon {
+  /* The offsets point to the center of each pictogram on the supplied sheet. */
+  --icon-scale: .325;
+  width: 64px; height: 64px;
+  background: url("assets/service-icons-sheet.jpg") no-repeat;
+  background-size: calc(856px * var(--icon-scale)) calc(1468px * var(--icon-scale));
+  background-position: calc(32px - var(--icon-x) * var(--icon-scale)) calc(32px - var(--icon-y) * var(--icon-scale));
+  filter: contrast(1.18);
 }
-.service-card h3 { font-size: clamp(.875rem, 1.3vw, 1rem); font-weight: 600; letter-spacing: -.015em; line-height: 1.25; }
+.service-card h3 { align-self: center; font-size: clamp(.875rem, 1.3vw, 1rem); font-weight: 600; letter-spacing: -.015em; line-height: 1.25; }
 .section.service-guide { padding-top: 0; }
 .service-guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 10px 12px; }
 .service-guide-card { border: 1px solid var(--line); border-radius: 14px; }
@@ -189,7 +194,7 @@ details[open] > summary::after { content: "−"; }
 .table-scroll td:not(:first-child) { white-space: nowrap; }
 .price-item-detailed td:last-child { white-space: normal; width: 28%; }
 
-.section.repair-process { padding-bottom: 0; }
+.section.repair-process { padding-top: 0; }
 .process-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .process-card, .repair-benefits {
   padding: clamp(20px, 3vw, 34px); border: 1px solid var(--line); border-radius: var(--radius); background: #fff;
